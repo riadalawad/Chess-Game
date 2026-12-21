@@ -3,7 +3,7 @@ class Piece
     // Constructor method to declare and intialise pieces
     constructor(isWhite, symbol)
     {
-        this.white =isWhite;
+        this.white = isWhite;
         this.symbol = symbol;
         this.moved = false;
     }
@@ -41,7 +41,7 @@ class Piece
     // Method to make copies of a piece to simulate moves without accidentally modifying the real game
     copy()
     {
-        const copiedPiece = new Piece(this.white, this.symbol);
+        const copiedPiece = new this.constructor(this.white, this.symbol);
         copiedPiece.moved = this.moved;
         return copiedPiece;
     }
