@@ -1,10 +1,10 @@
+// A sub-class representing a queen piece.
+
 import Piece from "./Piece.js";
 
-export class Queen extends Piece
-{
+export class Queen extends Piece {
     // Constructor method to declare and intialise pieces
-    constructor(isWhite)
-    {
+    constructor(isWhite) {
         super(isWhite, "Q");
     }
 
@@ -20,8 +20,9 @@ export class Queen extends Piece
 
     // Given start and end positions, check if the queen can attack the destination square from the source square.
     attacks(board, move) {
-        let from = move.startPos();
-        let to = move.endPos();
+        const from = move.startPos;
+        const to = move.endPos;
+
         if (!from.equals(to)) {
             if (board.isPositionValid(from) && board.isPositionValid(to)) {
                 const rowDiff = Math.abs(to.getRow() - from.getRow());

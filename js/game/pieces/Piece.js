@@ -1,3 +1,6 @@
+// A class representing a chess piece, which is inherited by specific piece types.
+
+import Position from "../Position.js";
 import Move from "../Move.js";
 
 export default class Piece {
@@ -40,14 +43,14 @@ export default class Piece {
         return copiedPiece;
     }
 
-    // Given start and end positions, check if the rook can legally move to the destination square from the source squares
+    // Given start and end positions, check if the piece can legally move to the destination square from the source squares
     // This method is overriden by Pawn
     canMove(board, move) {
         if (!this.attacks(board, move)) {
             return false;
         }
 
-        const target = board.getPieceAtPosition(move.endPos());
+        const target = board.getPieceAtPosition(move.endPos);
         return !target || !this.isSameColour(target);
     }
 
@@ -58,9 +61,9 @@ export default class Piece {
     // Return true if the horizontal/vertical/diagonal path between the 'from' and 'to' positions is clear of pieces (excluding positions from and to themselves)
     //      Otherwise, return false.
     isPathClear(board, move) {
-        let from = move.startPos();
-        let to = move.endPos();
-        
+        const from = move.startPos;
+        const to = move.endPos;
+
         const signedRowDiff = to.getRow() - from.getRow();
         const signedColDiff = to.getCol() - from.getCol();
         const rowDiff = Math.abs(signedRowDiff);
