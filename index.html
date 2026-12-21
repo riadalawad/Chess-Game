@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="layout">
+    <section class="board-area">
+      <div class="player-bar">
+        <div class="avatar black"></div>
+        <span class="player-name">Black</span>
+      </div>
+
+      <!-- BoardView.render() will redraw these 64 squares later.
+           Row 0 (rank 8) is at the top, matching Position.row. -->
+      <div id="board" class="board">
+        <div class="square light" data-square="a8"><span class="coord rank">8</span></div>
+        <div class="square dark" data-square="b8"></div>
+        <div class="square light" data-square="c8"></div>
+        <div class="square dark" data-square="d8"></div>
+        <div class="square light" data-square="e8"></div>
+        <div class="square dark" data-square="f8"></div>
+        <div class="square light" data-square="g8"></div>
+        <div class="square dark" data-square="h8"></div>
+        <div class="square dark" data-square="a7"><span class="coord rank">7</span></div>
+        <div class="square light" data-square="b7"></div>
+        <div class="square dark" data-square="c7"></div>
+        <div class="square light" data-square="d7"></div>
+        <div class="square dark" data-square="e7"></div>
+        <div class="square light" data-square="f7"></div>
+        <div class="square dark" data-square="g7"></div>
+        <div class="square light" data-square="h7"></div>
+        <div class="square light" data-square="a6"><span class="coord rank">6</span></div>
+        <div class="square dark" data-square="b6"></div>
+        <div class="square light" data-square="c6"></div>
+        <div class="square dark" data-square="d6"></div>
+        <div class="square light" data-square="e6"></div>
+        <div class="square dark" data-square="f6"></div>
+        <div class="square light" data-square="g6"></div>
+        <div class="square dark" data-square="h6"></div>
+        <div class="square dark" data-square="a5"><span class="coord rank">5</span></div>
+        <div class="square light" data-square="b5"></div>
+        <div class="square dark" data-square="c5"></div>
+        <div class="square light" data-square="d5"></div>
+        <div class="square dark" data-square="e5"></div>
+        <div class="square light" data-square="f5"></div>
+        <div class="square dark" data-square="g5"></div>
+        <div class="square light" data-square="h5"></div>
+        <div class="square light" data-square="a4"><span class="coord rank">4</span></div>
+        <div class="square dark" data-square="b4"></div>
+        <div class="square light" data-square="c4"></div>
+        <div class="square dark" data-square="d4"></div>
+        <div class="square light" data-square="e4"></div>
+        <div class="square dark" data-square="f4"></div>
+        <div class="square light" data-square="g4"></div>
+        <div class="square dark" data-square="h4"></div>
+        <div class="square dark" data-square="a3"><span class="coord rank">3</span></div>
+        <div class="square light" data-square="b3"></div>
+        <div class="square dark" data-square="c3"></div>
+        <div class="square light" data-square="d3"></div>
+        <div class="square dark" data-square="e3"></div>
+        <div class="square light" data-square="f3"></div>
+        <div class="square dark" data-square="g3"></div>
+        <div class="square light" data-square="h3"></div>
+        <div class="square light" data-square="a2"><span class="coord rank">2</span></div>
+        <div class="square dark" data-square="b2"></div>
+        <div class="square light" data-square="c2"></div>
+        <div class="square dark" data-square="d2"></div>
+        <div class="square light" data-square="e2"></div>
+        <div class="square dark" data-square="f2"></div>
+        <div class="square light" data-square="g2"></div>
+        <div class="square dark" data-square="h2"></div>
+        <div class="square dark" data-square="a1"><span class="coord rank">1</span><span class="coord file">a</span>
+        </div>
+        <div class="square light" data-square="b1"><span class="coord file">b</span></div>
+        <div class="square dark" data-square="c1"><span class="coord file">c</span></div>
+        <div class="square light" data-square="d1"><span class="coord file">d</span></div>
+        <div class="square dark" data-square="e1"><span class="coord file">e</span></div>
+        <div class="square light" data-square="f1"><span class="coord file">f</span></div>
+        <div class="square dark" data-square="g1"><span class="coord file">g</span></div>
+        <div class="square light" data-square="h1"><span class="coord file">h</span></div>
+      </div>
+
+      <div class="player-bar">
+        <div class="avatar white"></div>
+        <span class="player-name">White</span>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div id="status" class="status">White to move</div>
+      <ol id="move-list" class="move-list"></ol>
+    </aside>
+  </main>
+
+  <!-- Add once js/main.js exists (step 1 of PLAN.md):
+  <script type="module" src="./js/main.js"></script> -->
+</body>
+
+</html>

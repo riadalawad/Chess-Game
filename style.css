@@ -1,0 +1,233 @@
+/* Chess board styled after chess.com's default "green" theme */
+
+:root {
+  --light: #ebecd0;
+  --dark: #739552;
+  --bg: #302e2b;
+  --panel: #262522;
+  --panel-text: #c3c2c1;
+  --highlight: rgba(255, 255, 51, 0.5);
+  /* selected / last move */
+  --hint: rgba(0, 0, 0, 0.14);
+  /* move dots and capture rings */
+  --check: #e03b3b;
+
+  --board-size: min(88vh - 110px, 92vw, 720px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: #fff;
+  font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.board-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+}
+
+.avatar.white {
+  background: #f0f0f0;
+}
+
+.avatar.black {
+  background: #4a4846;
+}
+
+.player-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* ---------- Board ---------- */
+
+.board {
+  width: var(--board-size);
+  height: var(--board-size);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border-radius: 4px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.square.light {
+  background: var(--light);
+}
+
+.square.dark {
+  background: var(--dark);
+}
+
+/* Piece images, once BoardView adds them: <img class="piece" src="assets/pieces/wK.svg"> */
+.piece {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------- Coordinates (drawn inside the edge squares) ---------- */
+
+.coord {
+  position: absolute;
+  font-size: calc(var(--board-size) / 8 * 0.2);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.coord.rank {
+  top: 4%;
+  left: 5%;
+}
+
+.coord.file {
+  bottom: 4%;
+  right: 6%;
+}
+
+/* The label uses the other square colour, like chess.com */
+.square.light .coord {
+  color: var(--dark);
+}
+
+.square.dark .coord {
+  color: var(--light);
+}
+
+/* ---------- Highlights (added by BoardView.render()) ---------- */
+
+.square.selected::before,
+.square.last-move::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--highlight);
+}
+
+/* Small dot on an empty square the piece can move to */
+.square.move-dot::after {
+  content: "";
+  position: absolute;
+  width: 33%;
+  height: 33%;
+  border-radius: 50%;
+  background: var(--hint);
+  z-index: 3;
+}
+
+/* Ring around a piece that can be captured */
+.square.capture-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: calc(var(--board-size) / 8 * 0.09) solid var(--hint);
+  z-index: 3;
+}
+
+/* King in check */
+.square.in-check::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle,
+      var(--check) 0%,
+      rgba(224, 59, 59, 0.6) 40%,
+      rgba(224, 59, 59, 0) 75%);
+}
+
+/* ---------- Side panel ---------- */
+
+.side-panel {
+  width: 280px;
+  background: var(--panel);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.status {
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  background: #1f1e1b;
+}
+
+.move-list {
+  flex: 1;
+  overflow-y: auto;
+  list-style-position: inside;
+  padding: 8px 0;
+  color: var(--panel-text);
+  font-size: 14px;
+}
+
+.move-list li {
+  padding: 4px 16px;
+}
+
+.move-list li:nth-child(even) {
+  background: #2b2926;
+}
+
+/* ---------- Narrow screens: panel goes under the board ---------- */
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .side-panel {
+    width: var(--board-size);
+    min-height: 160px;
+  }
+}
