@@ -1,3 +1,5 @@
+import Position from "../Position.js";
+
 class Piece
 {
     // Constructor method to declare and intialise pieces
@@ -57,7 +59,7 @@ class Piece
         throw new Error("attacks() must be implemented by each piece type");
     }
 
-    // Return true if the horizontal/vertical path between the 'from' and 'to' positions is clear of pieces (excluding positions from and to themselves)
+    // Return true if the horizontal/vertical/diagonal path between the 'from' and 'to' positions is clear of pieces (excluding positions from and to themselves)
     //      Otherwise, return false.
     isPathClear(board, from, to) {
         const signedRowDiff = to.getRow() - from.getRow();
