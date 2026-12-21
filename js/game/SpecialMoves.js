@@ -99,4 +99,67 @@ export default class SpecialMoves
         king.setMoved();
         rook.setMoved();
     }
+
+    static canEnPassant(board, move, lastMove)
+    {
+        // there must be a previous move to check
+        if (lastMove === null)
+        {
+            return false;
+        }
+
+        const pawn = board.getPieceAtPosition(move.startPos);
+
+        // The moving peice must be a pawn
+        if(pawn === null | pawn.getSymbol() !== "P")
+        {
+            return false;
+        }
+
+        // En passant must move diagonally forward by one square
+        const direction = pawn.isWhite() ? -1 : 1;
+
+        const rowDifference = move.endPos.getRow() - move.startPos.getRow();
+        const colDifference = move.endPos.getCol() - move.startPos.getCol();
+
+        if (rowDifference !== direction || Math.abs(colDifference) !== 1)
+        {
+            return false;
+        }
+
+        // The destination square must be empty
+        if (board.getPieceAtPosition(move.endPos) !== null)
+        {
+            return false;
+        }
+
+        // The opponet's previous move must have been a two-square pawn move
+        const lastStart = lastMove.startPos;
+        const lastEnd = lastMove.endPos;
+
+        if (lastStart.getCol() !== lastEnd.getCol() || Math.abs(lastEnd.getRow() - lastStart.getRow()) !== 2)
+        {
+            return false;
+        }
+
+        const capturedPawn = board.getPieceAtPosition(lastEnd);
+
+        // The peice that moved two sqaures must still be an enemy pawn
+        if (capturedPawn === null || capturedPawn.getSymbol() !== "P" || pawn.isSameColour(capturedPawn))
+        {
+            return false;
+        }
+
+        // The enemy pawn must be beside the moving pawn
+        if (move.startPos.getRow() !== lastEnd.getRow() || Math.abs(move.startPos.getCol() - lastEnd.getCol()) !== 1)
+        {
+            return false;
+        }
+
+        // Desintination must be the square the enemy pawn passed over
+        const expectedRow = lastEnd.getRow() + direction;
+        const expectedCol = lstEnd.getCol();
+
+        return move.endPos.getRow() === expectedRow && move.endPos.getCol() == expectedCol;
+    }
 }
