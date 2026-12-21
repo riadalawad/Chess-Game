@@ -1,3 +1,5 @@
+import Move from "../Move.js";
+
 export default class Piece {
     // Constructor method to declare and intialise pieces
     constructor(isWhite, symbol) {
@@ -40,22 +42,25 @@ export default class Piece {
 
     // Given start and end positions, check if the rook can legally move to the destination square from the source squares
     // This method is overriden by Pawn
-    canMove(board, from, to) {
-        if (!this.attacks(board, from, to)) {
+    canMove(board, move) {
+        if (!this.attacks(board, move)) {
             return false;
         }
 
-        const target = board.getPieceAtPosition(to);
+        const target = board.getPieceAtPosition(move.endPos());
         return !target || !this.isSameColour(target);
     }
 
-    attacks(board, from, to) {
+    attacks(board, move) {
         throw new Error("attacks() must be implemented by each piece type");
     }
 
     // Return true if the horizontal/vertical/diagonal path between the 'from' and 'to' positions is clear of pieces (excluding positions from and to themselves)
     //      Otherwise, return false.
-    isPathClear(board, from, to) {
+    isPathClear(board, move) {
+        let from = move.startPos();
+        let to = move.endPos();
+        
         const signedRowDiff = to.getRow() - from.getRow();
         const signedColDiff = to.getCol() - from.getCol();
         const rowDiff = Math.abs(signedRowDiff);

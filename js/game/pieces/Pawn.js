@@ -20,8 +20,10 @@ export class Pawn extends Piece {
         return this.isWhite() ? CONSTANTS.WHITE_START - 1 : CONSTANTS.BLACK_START + 1;
     }
 
-    canMove(board, from, to) {
+    canMove(board, move) {
         const direction = this.getMoveDirection();
+        let from = move.startPos();
+        let to = move.endPos();
 
         // How many rows the pawn moves
         const rowDifference = to.getRow() - from.getRow();
@@ -57,7 +59,10 @@ export class Pawn extends Piece {
         return false;
     }
 
-    attacks(board, from, to) {
+    attacks(board, move) {
+        let from = move.startPos();
+        let to = move.endPos();
+        
         const rowDifference = to.getRow() - from.getRow();
         const colDifference = to.getCol() - from.getCol();
 

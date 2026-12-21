@@ -18,11 +18,13 @@ export class Rook extends Piece {
     }
 
     // Given start and end positions, check if the rook can attack the destination square from the source square.
-    attacks(board, from, to) {
+    attacks(board, move) {
+        let from = move.startPos();
+        let to = move.endPos();
         if (!from.equals(to)) { 
             if (board.isPositionValid(from) && board.isPositionValid(to)) {
                 if (from.getRow() === to.getRow() || from.getCol() === to.getCol()) {
-                    if (this.isPathClear(board, from, to)) {
+                    if (this.isPathClear(board, move)) {
                         return true;
                     }
                 }
