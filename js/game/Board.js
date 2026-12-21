@@ -36,7 +36,16 @@ export default class Board {
 
     // Setter to place a piece at a certain position
     setPieceAtPosition(pos, piece) {
+        if (piece !== null) {
+            throw new Error("Invalid piece type");
+        }
+
         this.#squares[pos.getRow()][pos.getCol()] = piece;
+    }
+
+    // Setter to remove a piece from a certain position
+    removePieceAtPosition(pos) {
+        this.#squares[pos.getRow()][pos.getCol()] = null;
     }
 
     // Method to place all pieces in their starting positions on the board

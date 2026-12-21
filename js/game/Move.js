@@ -10,10 +10,12 @@ class Move {
         this.promotion = promotion;
     }
 
+    // Getter for start position
     get startPos() {
         return this.#startPos;
     }
 
+    // Getter for end position
     get endPos() {
         return this.#endPos;
     }
