@@ -16,22 +16,30 @@ class Rook extends Piece
     }
 
     canMove(board, from, to) {
-        if (from.equals(to)) {
+        if (!this.attacks(board, from, to)) {
             return false;
         }
-        if (board.isPositionValid(from) && board.isPositionValid(to)) {
-            if (from.getRow() === to.getRow() || from.getCol() === to.getCol()) {
-                if (this.isPathClear(board, from, to)) {
-                    const target = board.getPieceAtPosition(to);
-                    if (!target || !this.isSameColour(target)) {
+
+        const target = board.getPieceAtPosition(to);
+        return !target || !this.isSameColour(target);
+    }
+
+    attacks(board, from, to) {
+        if (from.equals(to)) {
+            if (board.isPositionValid(from) && board.isPositionValid(to)) {
+                if (from.getRow() === to.getRow() || from.getCol() === to.getCol()) {
+                    if (this.isPathClear(board, from, to)) {
                         return true;
                     }
                 }
             }
-        };
+        }
+
         return false;
     }
 
+    // Return true if the horizontal/vertical path between the 'from' and 'to' positions is clear of pieces (excluding positions from and to themselves)
+    //      Otherwise, return false.
     isPathClear(board, from, to) {
         const signedRowDiff = from.getRow() - to.getRow();
         const signedColDiff = from.getCol() - to.getCol();
@@ -51,7 +59,6 @@ class Rook extends Piece
         }
         return true;
     }
-
 }
 
 
