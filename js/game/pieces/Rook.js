@@ -58,7 +58,7 @@ class Rook extends Piece
             offset++;
         }
         return true;
-    }
+    
 }
 
 

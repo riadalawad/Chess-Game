@@ -57,6 +57,10 @@ class Piece
         throw new Error("attacks() must be implemented by each piece type");
     }
 
+    isPathClear(board, from, to) {
+        throw new Error("isPathClear() must be implemented by each piece type");
+    }
+
     // TODO: Update copy() so it creates the correct subclass
     // (Pawn, Rook, Knight, etc.) rather than a generic Piece
 }
