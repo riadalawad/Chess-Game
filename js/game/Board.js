@@ -1,6 +1,19 @@
 // A class representing the chess board, made up of a 2d array of squares.
 
 import * as CONSTANTS from "./constants.js";
+import Position from "./Position.js";
+import Pieces from "./pieces/index.js";
+
+const BACK_ROW_PIECES = [
+    Pieces.Rook,
+    Pieces.Knight,
+    Pieces.Bishop,
+    Pieces.Queen,
+    Pieces.King,
+    Pieces.Bishop,
+    Pieces.Knight,
+    Pieces.Rook
+];
 
 export default class Board {
     // 2D array to represent the squares of the chess board
@@ -8,7 +21,7 @@ export default class Board {
         Array(CONSTANTS.BOARD_SIZE).fill(null));
 
     constructor() {
-
+        this.initialiseStartingPosition();
     }
 
     // Getter to access the squares of the board
@@ -26,7 +39,23 @@ export default class Board {
         this.#squares[pos.getRow()][pos.getCol()] = piece;
     }
 
+    // Method to place all pieces in their starting positions on the board
+    initialiseStartingPosition() {
+        for (let isWhite of [false, true]) {
+            // Determine the starting rows for pawns and back row pieces
+            const backRow = isWhite ? CONSTANTS.WHITE_START : CONSTANTS.BLACK_START;
+            const pawnRow = isWhite ? CONSTANTS.WHITE_START - 1 : CONSTANTS.BLACK_START + 1;
 
+            // Create back-row pieces and pawns
+            for (let col = 0; col < CONSTANTS.BOARD_SIZE; col++) {
+                // back-row piece
+                this.setPieceAtPosition(new Position(backRow, col), new BACK_ROW_PIECES[col](isWhite));
+
+                // pawn piece
+                this.setPieceAtPosition(new Position(pawnRow, col), new Pieces.Pawn(isWhite));
+            }
+        }
+    }
 
 }
 
