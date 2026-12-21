@@ -38,9 +38,15 @@ export default class Piece {
         return copiedPiece;
     }
 
-    // Throwing errors to specify thta each subclass should hav eits own specific move and attacks as different pieces work differently
+    // Given start and end positions, check if the rook can legally move to the destination square from the source squares
+    // This method is overriden by Pawn
     canMove(board, from, to) {
-        throw new Error("canMove() must be implemented by each piece type");
+        if (!this.attacks(board, from, to)) {
+            return false;
+        }
+
+        const target = board.getPieceAtPosition(to);
+        return !target || !this.isSameColour(target);
     }
 
     attacks(board, from, to) {

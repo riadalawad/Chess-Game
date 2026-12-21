@@ -17,16 +17,6 @@ export class Rook extends Piece {
         super(isWhite, "R");
     }
 
-    // Given start and end positions, check if the rook can legally move to the destination square from the source square.
-    canMove(board, from, to) {
-        if (!this.attacks(board, from, to)) {
-            return false;
-        }
-
-        const target = board.getPieceAtPosition(to);
-        return !target || !this.isSameColour(target);
-    }
-
     // Given start and end positions, check if the rook can attack the destination square from the source square.
     attacks(board, from, to) {
         if (!from.equals(to)) { 
