@@ -1,15 +1,13 @@
 
 import * as CONSTANTS from "./constants.js";
+import Position from "./Position.js";
 
 // A class that handles special moves, such as castling and en passant.
-class SpecialMoves
+export default class SpecialMoves
 {
     static canCastle(board, move)
     {
-        const king = board.getPieceAt(
-            move.startPos.getRow(),
-            move.startPos.getCol()
-        );
+        const king = board.getPieceAtPosition(move.startPos);
 
         // The moving piece must be a king
         if (king === null || king.getSymbol() !== "K")
@@ -45,7 +43,8 @@ class SpecialMoves
         // Rook is in the corner on the same side
         const rookCol = direction === 1 ? CONSTANTS.BOARD_SIZE - 1 : 0;
 
-        const rook = board.getPieceAt(move.startPos.getRow(), rookCol);
+        const rookPos = new Position(move.startPos.getRow(), rookCol);
+        const rook = board.getPieceAtPosition(rookPos);
 
         if (rook === null || rook.getSymbol() !== "R")
         {
@@ -63,7 +62,9 @@ class SpecialMoves
              col !== rookCol;
              col += direction)
         {
-            if (board.getPieceAt(move.startPos.getRow(), col) !== null)
+            const position = new Position(move.startPos.getRow(), col);
+
+            if (board.getPieceAtPosition(position) !== null)
             {
                 return false;
             }
@@ -74,32 +75,28 @@ class SpecialMoves
 
     static applyCastle(board, move)
     {
-        const king = board.getPieceAt(
-            move.startPos.getRow(),
-            move.startPos.getCol()
-        );
+        const king = board.getPieceAtPosition(move.startPos);
 
         const direction = move.endPos.getCol() > move.startPos.getCol() ? 1 : -1;
 
         const rookCol = direction === 1 ? CONSTANTS.BOARD_SIZE - 1 : 0;
-
-        const rook = board.getPieceAt(move.startPos.getRow(), rookCol);
+        const rookPos = new Position(move.startPos.getRow(), rookCol);
+        const rook = board.getPieceAtPosition(rookPos);
 
         // Rook moves to the square next to the King
         const newRookCol = move.endPos.getCol() - direction;
+        const newRookPos = new Position(move.startPos.getRow(), newRookCol);
 
         // Remove King and Rook from their original squares
-        board.setPieceAt(move.startPos.getRow(), move.startPos.getCol(), null);
-        board.setPieceAt(move.startPos.getRow(), rookCol, null);
+        board.setPieceAtPosition(move.startPos, null);
+        board.setPieceAtPosition(rookPos, null);
 
         // Place King and Rook in their new squares
-        board.setPieceAt(move.endPos.getRow(), move.endPos.getCol(), king);
-        board.setPieceAt(move.startPos.getRow(), newRookCol, rook);
+        board.setPieceAtPosition(move.endPos, king);
+        board.setPieceAtPosition(newRookPos, rook);
 
         // Both pieces have now moved
         king.setMoved();
         rook.setMoved();
     }
 }
-
-export default SpecialMoves;
