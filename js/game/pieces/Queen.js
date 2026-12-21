@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import Piece from "./Piece.js";
 
 class Queen extends Piece
@@ -36,3 +37,15 @@ class Queen extends Piece
 }
 
 export default Queen;
+=======
+// A sub-class representing a queen piece.
+
+import Piece from "./Piece.js";
+import Position from "../Position.js";
+
+export class Queen extends Piece {
+    constructor(isWhite) {
+        super(isWhite, "Q");
+    }
+}
+>>>>>>> 2a13b16107ce7a4031aec7ae16a500ce24afdbf8
