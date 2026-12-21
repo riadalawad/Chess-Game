@@ -1,13 +1,4 @@
-<<<<<<< HEAD
-import Position from "../Position.js";
-
-class Piece
-{
-=======
-// A base class representing a chess piece, inherited by specific piece types.
-
 export default class Piece {
->>>>>>> 2a13b16107ce7a4031aec7ae16a500ce24afdbf8
     // Constructor method to declare and intialise pieces
     constructor(isWhite, symbol) {
         this.white = isWhite;
