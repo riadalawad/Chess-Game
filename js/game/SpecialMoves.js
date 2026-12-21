@@ -10,6 +10,14 @@ class SpecialMoves
             return false;
         }
 
+        // King must be on its original starting square
+        const startingRow = king.isWhite()? 7: 0;
+
+        if (move.start.row !== startingRow || move.start.col !== 4)
+        {
+            return false;
+        }
+
         // King must not have moved before
         if (king.hasMoved())
         {
@@ -29,7 +37,7 @@ class SpecialMoves
         const rookCol = direction === 1 ? 7 : 0;
         const rook = board.getPieceAt(move.start.row, rookCol);
 
-        if (rook === null || rppk.getSymbol() !== "R")
+        if (rook === null || rook.getSymbol() !== "R")
         {
             return false;
         }
@@ -50,5 +58,30 @@ class SpecialMoves
         }
         
         return true;
+    }
+
+    static applyCastle(board, move)
+    {
+        const king = board.getPieceAt(move.start.row, move.start.col);
+
+        const direction = move.end.col > move.start.col ? 1: -1;
+
+        const rookCol = direction === 1 ? 7: 0;
+        const rook = board.getPieceAt(move.start.row, rookCol);
+
+        // Rook moves to the square next to the king
+        const newRookCol = move.end.col - direction;
+
+        // Remove king and rook from their original squares
+        board.setPieceAt(move.start.row, move.start.col, null);
+        board.setPieceAt(move.start.row, rookCol, null);
+
+        // Place king and rook in their new sqaures
+        board.setPieceAt(move.end.row, move.end.col, king);
+        board.setPieceAt(move.start.row, newRookCol, rook);
+
+        // Both pieces have now moved
+        king.setMoved();
+        rook.setMoved();
     }
 }
