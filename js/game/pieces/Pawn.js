@@ -37,6 +37,26 @@ class Pawn extends Piece
             return board.getPieceAt(middleRow, from.col) === null && board.getPieceAt(to.row, to.col) === null;
         }
 
+        // Pawn captrues diagonally forwards
+        if (Math.abs(colDifference) === 1 && rowDifference === direction)
+        {
+            const targetPiece = board.getPieceAt(to.row, to.col);
+
+            // Can only capture an enemy piece
+            return targetPiece !== null && !this.isSameColour(targetPiece);
+        }
+
         return false;
+    }
+
+    attacks(board,from, to)
+    {
+        const direction = this.isWhite()? -1: 1;
+
+        const rowDifference = to.row - from.row;
+        const colDifference = to.col - from.col;
+
+        // Pawn attacks one Square diagonally forwards, regardless of occupancy
+        return rowDifference === direction && Math.abs(colDifference) === 1;
     }
 }
