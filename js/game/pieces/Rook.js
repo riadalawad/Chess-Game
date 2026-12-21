@@ -5,6 +5,7 @@
 // check if there are any obstructions; isPathClear() -> in piece class (overridable)
 
 // check if out of bounds; board isPositionValid() -> in board class (overridable)
+import Position from "../Position.js";
 
 class Rook extends Piece
 {
@@ -14,9 +15,43 @@ class Rook extends Piece
         super(isWhite, "R");
     }
 
-    isPathClear(board, from, to) {
-        
+    canMove(board, from, to) {
+        if (from.equals(to)) {
+            return false;
+        }
+        if (board.isPositionValid(from) && board.isPositionValid(to)) {
+            if (from.getRow() === to.getRow() || from.getCol() === to.getCol()) {
+                if (this.isPathClear(board, from, to)) {
+                    const target = board.getPieceAtPosition(to);
+                    if (!target || !this.isSameColour(target)) {
+                        return true;
+                    }
+                }
+            }
+        };
+        return false;
     }
+
+    isPathClear(board, from, to) {
+        const signedRowDiff = from.getRow() - to.getRow();
+        const signedColDiff = from.getCol() - to.getCol();
+        const rowDiff = Math.abs(signedRowDiff);
+        const colDiff = Math.abs(signedColDiff);
+        const dist = Math.max(rowDiff, colDiff);
+        const rowDir = Math.sign(signedRowDiff);
+        const colDir = Math.sign(signedColDiff);
+        let offset = 1;
+        while (offset < dist) {
+            const row = from.getRow() + offset * rowDir;
+            const col = from.getCol() + offset * colDir;
+            if (board.getPieceAtPosition(new Position(row, col))) {
+                return false;
+            }
+            offset++;
+        }
+        return true;
+    }
+
 }
 
 
