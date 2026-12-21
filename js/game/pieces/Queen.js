@@ -1,6 +1,6 @@
 import Piece from "./Piece.js";
 
-class Queen extends Piece
+export class Queen extends Piece
 {
     // Constructor method to declare and intialise pieces
     constructor(isWhite)
@@ -36,5 +36,3 @@ class Queen extends Piece
         return false;
     }
 }
-
-export default Queen;

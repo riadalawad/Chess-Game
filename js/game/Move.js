@@ -1,6 +1,6 @@
 // A class that stores information relating to a piece's move.
 
-class Move {
+export default class Move {
     #startPos;
     #endPos;
 

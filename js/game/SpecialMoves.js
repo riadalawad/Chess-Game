@@ -13,10 +13,10 @@ export default class SpecialMoves {
         }
 
         // King must be on its original starting square
-        const startingRow = king.isWhite() ? 7 : 0;
+        const startingRow = king.isWhite() ? CONSTANTS.WHITE_START : CONSTANTS.BLACK_START;
 
         if (move.startPos.getRow() !== startingRow ||
-            move.startPos.getCol() !== 4) {
+            move.startPos.getCol() !== CONSTANTS.KING_START_COL) {
             return false;
         }
 
@@ -89,66 +89,58 @@ export default class SpecialMoves {
         rook.setMoved();
     }
 
-    static canEnPassant(board, move, lastMove)
-    {
+    static canEnPassant(board, move, lastMove) {
         // there must be a previous move to check
-        if (lastMove === null)
-        {
+        if (!lastMove) {
             return false;
         }
 
         const pawn = board.getPieceAtPosition(move.startPos);
 
-        // The moving peice must be a pawn
-        if(pawn === null | pawn.getSymbol() !== "P")
-        {
+        // The moving piece must be a pawn
+        if (pawn === null || pawn.getSymbol() !== "P") {
             return false;
         }
 
         // En passant must move diagonally forward by one square
-        const direction = pawn.isWhite() ? -1 : 1;
+        const direction = pawn.getMoveDirection();
 
         const rowDifference = move.endPos.getRow() - move.startPos.getRow();
         const colDifference = move.endPos.getCol() - move.startPos.getCol();
 
-        if (rowDifference !== direction || Math.abs(colDifference) !== 1)
-        {
+        if (rowDifference !== direction || Math.abs(colDifference) !== 1) {
             return false;
         }
 
         // The destination square must be empty
-        if (board.getPieceAtPosition(move.endPos) !== null)
-        {
+        if (board.getPieceAtPosition(move.endPos) !== null) {
             return false;
         }
 
-        // The opponet's previous move must have been a two-square pawn move
+        // The opponent's previous move must have been a two-square pawn move
         const lastStart = lastMove.startPos;
         const lastEnd = lastMove.endPos;
 
-        if (lastStart.getCol() !== lastEnd.getCol() || Math.abs(lastEnd.getRow() - lastStart.getRow()) !== 2)
-        {
+        if (lastStart.getCol() !== lastEnd.getCol() || Math.abs(lastEnd.getRow() - lastStart.getRow()) !== 2) {
             return false;
         }
 
         const capturedPawn = board.getPieceAtPosition(lastEnd);
 
-        // The peice that moved two sqaures must still be an enemy pawn
-        if (capturedPawn === null || capturedPawn.getSymbol() !== "P" || pawn.isSameColour(capturedPawn))
-        {
+        // The piece that moved two squares must still be an enemy pawn
+        if (capturedPawn === null || capturedPawn.getSymbol() !== "P" || pawn.isSameColour(capturedPawn)) {
             return false;
         }
 
         // The enemy pawn must be beside the moving pawn
-        if (move.startPos.getRow() !== lastEnd.getRow() || Math.abs(move.startPos.getCol() - lastEnd.getCol()) !== 1)
-        {
+        if (move.startPos.getRow() !== lastEnd.getRow() || Math.abs(move.startPos.getCol() - lastEnd.getCol()) !== 1) {
             return false;
         }
 
-        // Desintination must be the square the enemy pawn passed over
+        // Destination must be the square the enemy pawn passed over
         const expectedRow = lastEnd.getRow() + direction;
-        const expectedCol = lstEnd.getCol();
+        const expectedCol = lastEnd.getCol();
 
-        return move.endPos.getRow() === expectedRow && move.endPos.getCol() == expectedCol;
+        return move.endPos.equals(new Position(expectedRow, expectedCol));
     }
 }

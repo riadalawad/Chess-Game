@@ -21,7 +21,7 @@ export class Rook extends Piece {
     attacks(board, move) {
         let from = move.startPos();
         let to = move.endPos();
-        if (!from.equals(to)) { 
+        if (!from.equals(to)) {
             if (board.isPositionValid(from) && board.isPositionValid(to)) {
                 if (from.getRow() === to.getRow() || from.getCol() === to.getCol()) {
                     if (this.isPathClear(board, move)) {
@@ -34,5 +34,3 @@ export class Rook extends Piece {
         return false;
     }
 }
-
-export default Rook;
