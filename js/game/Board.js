@@ -31,7 +31,7 @@ export default class Board {
 
     // Getter to return the piece at a certain position (or null if empty)
     getPieceAtPosition(pos) {
-        return this.#squares[pos.getRow()][pos.getCol()];
+        return this.#squares[pos.row][pos.col];
     }
 
     // Setter to place a piece at a certain position
@@ -40,12 +40,12 @@ export default class Board {
             throw new Error("Invalid piece type");
         }
 
-        this.#squares[pos.getRow()][pos.getCol()] = piece;
+        this.#squares[pos.row][pos.col] = piece;
     }
 
     // Setter to remove a piece from a certain position
     removePieceAtPosition(pos) {
-        this.#squares[pos.getRow()][pos.getCol()] = null;
+        this.#squares[pos.row][pos.col] = null;
     }
 
     // Method to place all pieces in their starting positions on the board

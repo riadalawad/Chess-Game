@@ -12,7 +12,7 @@ class Promotion {
         // The promotion is the the opposite color's starting row
         const promotionRow = piece.isWhite() ? CONSTANTS.BLACK_START : CONSTANTS.WHITE_START;
 
-        return (pos.getRow() === promotionRow);
+        return (pos.row === promotionRow);
     }
 
     // Checks whether the chosen promotion peice is valid

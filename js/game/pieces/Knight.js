@@ -13,8 +13,8 @@ export class Knight extends Piece {
         const from = move.startPos;
         const to = move.endPos;
 
-        const rowDiff = Math.abs(to.getRow() - from.getRow());
-        const colDiff = Math.abs(to.getCol() - from.getCol());
+        const rowDiff = Math.abs(to.row - from.row);
+        const colDiff = Math.abs(to.col - from.col);
 
         // Knights can only move two squares in one direction and one square the other direction
 

@@ -20,10 +20,10 @@ export class Rook extends Piece {
     attacks(board, move) {
         const from = move.startPos;
         const to = move.endPos;
-        
+
         if (!from.equals(to)) {
             if (from.isOnBoard() && to.isOnBoard()) {
-                if (from.getRow() === to.getRow() || from.getCol() === to.getCol()) {
+                if (from.row === to.row || from.col === to.col) {
                     if (this.isPathClear(board, move)) {
                         return true;
                     }

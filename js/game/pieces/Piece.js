@@ -64,8 +64,8 @@ export default class Piece {
         const from = move.startPos;
         const to = move.endPos;
 
-        const signedRowDiff = to.getRow() - from.getRow();
-        const signedColDiff = to.getCol() - from.getCol();
+        const signedRowDiff = to.row - from.row;
+        const signedColDiff = to.col - from.col;
         const rowDiff = Math.abs(signedRowDiff);
         const colDiff = Math.abs(signedColDiff);
         const dist = Math.max(rowDiff, colDiff);
@@ -73,8 +73,8 @@ export default class Piece {
         const colDir = Math.sign(signedColDiff);
         let offset = 1;
         while (offset < dist) {
-            const row = from.getRow() + offset * rowDir;
-            const col = from.getCol() + offset * colDir;
+            const row = from.row + offset * rowDir;
+            const col = from.col + offset * colDir;
             if (board.getPieceAtPosition(new Position(row, col))) {
                 return false;
             }

@@ -12,12 +12,12 @@ export default class Position {
     }
 
     // Getter to return the position row
-    getRow() {
+    get row() {
         return this.#row;
     }
 
     // Getter to return the position col
-    getCol() {
+    get col() {
         return this.#col;
     }
 
@@ -25,16 +25,16 @@ export default class Position {
     equals(otherPos) {
         return (
             (otherPos != null) &&
-            (this.getRow() === otherPos.getRow()) &&
-            (this.getCol() === otherPos.getCol())
+            (this.row === otherPos.row) &&
+            (this.col === otherPos.col)
         )
     }
 
     // Method to check if a position is within the bounds of the chess board
     isOnBoard() {
         return (
-            this.getRow() >= 0 && this.getRow() < CONSTANTS.BOARD_SIZE &&
-            this.getCol() >= 0 && this.getCol() < CONSTANTS.BOARD_SIZE
+            this.row >= 0 && this.row < CONSTANTS.BOARD_SIZE &&
+            this.col >= 0 && this.col < CONSTANTS.BOARD_SIZE
         )
     }
 }

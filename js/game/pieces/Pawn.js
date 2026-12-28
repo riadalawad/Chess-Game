@@ -26,10 +26,10 @@ export class Pawn extends Piece {
         const to = move.endPos;
 
         // How many rows the pawn moves
-        const rowDifference = to.getRow() - from.getRow();
+        const rowDifference = to.row - from.row;
 
         // How many columns the pawn moves
-        const colDifference = to.getCol() - from.getCol();
+        const colDifference = to.col - from.col;
 
         // Pawn can only move straight forwards into an empty square
         if (colDifference === 0 && rowDifference === direction) {
@@ -39,12 +39,12 @@ export class Pawn extends Piece {
         // Pawn can move two squares forward from its starting position
         if (colDifference === 0 && rowDifference === direction * 2) {
             // Pawn must be on its starting row and must not have moved
-            if (from.getRow() !== this.getStartingRow() || this.hasMoved()) {
+            if (from.row !== this.getStartingRow() || this.hasMoved()) {
                 return false;
             }
 
             // Both the square it passes over and the square it lands on must be empty
-            const middle = new Position(from.getRow() + direction, from.getCol());
+            const middle = new Position(from.row + direction, from.col);
             return board.getPieceAtPosition(middle) === null && board.getPieceAtPosition(to) === null;
         }
 
@@ -63,8 +63,8 @@ export class Pawn extends Piece {
         const from = move.startPos();
         const to = move.endPos();
 
-        const rowDifference = to.getRow() - from.getRow();
-        const colDifference = to.getCol() - from.getCol();
+        const rowDifference = to.row - from.row;
+        const colDifference = to.col - from.col;
 
         // Pawn attacks one square diagonally forwards, regardless of occupancy
         return (

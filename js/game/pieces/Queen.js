@@ -25,8 +25,8 @@ export class Queen extends Piece {
 
         if (!from.equals(to)) {
             if (board.isPositionValid(from) && board.isPositionValid(to)) {
-                const rowDiff = Math.abs(to.getRow() - from.getRow());
-                const colDiff = Math.abs(to.getCol() - from.getCol());
+                const rowDiff = Math.abs(to.row - from.row);
+                const colDiff = Math.abs(to.col - from.col);
                 if (rowDiff === 0 || colDiff === 0 || rowDiff === colDiff) {
                     if (this.isPathClear(board, move)) {
                         return true;

@@ -15,8 +15,8 @@ export class Bishop extends Piece {
 
         if (!from.equals(to)) {
             if (board.isPositionValid(from) && board.isPositionValid(to)) {
-                const rowDiff = Math.abs(to.getRow() - from.getRow());
-                const colDiff = Math.abs(to.getCol() - from.getCol());
+                const rowDiff = Math.abs(to.row - from.row);
+                const colDiff = Math.abs(to.col - from.col);
                 if (rowDiff === colDiff) {
                     if (this.isPathClear(board, from, to)) {
                         return true;

@@ -15,8 +15,8 @@ export default class SpecialMoves {
         // King must be on its original starting square
         const startingRow = king.isWhite() ? CONSTANTS.WHITE_START : CONSTANTS.BLACK_START;
 
-        if (move.startPos.getRow() !== startingRow ||
-            move.startPos.getCol() !== CONSTANTS.KING_START_COL) {
+        if (move.startPos.row !== startingRow ||
+            move.startPos.col !== CONSTANTS.KING_START_COL) {
             return false;
         }
 
@@ -26,18 +26,18 @@ export default class SpecialMoves {
         }
 
         // King must move exactly two squares horizontally
-        if (move.startPos.getRow() !== move.endPos.getRow() ||
-            Math.abs(move.endPos.getCol() - move.startPos.getCol()) !== 2) {
+        if (move.startPos.row !== move.endPos.row ||
+            Math.abs(move.endPos.col - move.startPos.col) !== 2) {
             return false;
         }
 
         // Determine the direction of castling
-        const direction = move.endPos.getCol() > move.startPos.getCol() ? 1 : -1;
+        const direction = move.endPos.col > move.startPos.col ? 1 : -1;
 
         // Rook is in the corner on the same side
         const rookCol = direction === 1 ? CONSTANTS.BOARD_SIZE - 1 : 0;
 
-        const rookPos = new Position(move.startPos.getRow(), rookCol);
+        const rookPos = new Position(move.startPos.row, rookCol);
         const rook = board.getPieceAtPosition(rookPos);
 
         if (rook === null || rook.getSymbol() !== "R") {
@@ -50,10 +50,10 @@ export default class SpecialMoves {
         }
 
         // Check that every square between King and Rook is empty
-        for (let col = move.startPos.getCol() + direction;
+        for (let col = move.startPos.col + direction;
             col !== rookCol;
             col += direction) {
-            const position = new Position(move.startPos.getRow(), col);
+            const position = new Position(move.startPos.row, col);
 
             if (board.getPieceAtPosition(position) !== null) {
                 return false;
@@ -66,15 +66,15 @@ export default class SpecialMoves {
     static applyCastle(board, move) {
         const king = board.getPieceAtPosition(move.startPos);
 
-        const direction = move.endPos.getCol() > move.startPos.getCol() ? 1 : -1;
+        const direction = move.endPos.col > move.startPos.col ? 1 : -1;
 
         const rookCol = direction === 1 ? CONSTANTS.BOARD_SIZE - 1 : 0;
-        const rookPos = new Position(move.startPos.getRow(), rookCol);
+        const rookPos = new Position(move.startPos.row, rookCol);
         const rook = board.getPieceAtPosition(rookPos);
 
         // Rook moves to the square next to the King
-        const newRookCol = move.endPos.getCol() - direction;
-        const newRookPos = new Position(move.startPos.getRow(), newRookCol);
+        const newRookCol = move.endPos.col - direction;
+        const newRookPos = new Position(move.startPos.row, newRookCol);
 
         // Remove King and Rook from their original squares
         board.removePieceAtPosition(move.startPos);
@@ -105,8 +105,8 @@ export default class SpecialMoves {
         // En passant must move diagonally forward by one square
         const direction = pawn.getMoveDirection();
 
-        const rowDifference = move.endPos.getRow() - move.startPos.getRow();
-        const colDifference = move.endPos.getCol() - move.startPos.getCol();
+        const rowDifference = move.endPos.row - move.startPos.row;
+        const colDifference = move.endPos.col - move.startPos.col;
 
         if (rowDifference !== direction || Math.abs(colDifference) !== 1) {
             return false;
@@ -121,7 +121,7 @@ export default class SpecialMoves {
         const lastStart = lastMove.startPos;
         const lastEnd = lastMove.endPos;
 
-        if (lastStart.getCol() !== lastEnd.getCol() || Math.abs(lastEnd.getRow() - lastStart.getRow()) !== 2) {
+        if (lastStart.col !== lastEnd.col || Math.abs(lastEnd.row - lastStart.row) !== 2) {
             return false;
         }
 
@@ -133,13 +133,13 @@ export default class SpecialMoves {
         }
 
         // The enemy pawn must be beside the moving pawn
-        if (move.startPos.getRow() !== lastEnd.getRow() || Math.abs(move.startPos.getCol() - lastEnd.getCol()) !== 1) {
+        if (move.startPos.row !== lastEnd.row || Math.abs(move.startPos.col - lastEnd.col) !== 1) {
             return false;
         }
 
         // Destination must be the square the enemy pawn passed over
-        const expectedRow = lastEnd.getRow() + direction;
-        const expectedCol = lastEnd.getCol();
+        const expectedRow = lastEnd.row + direction;
+        const expectedCol = lastEnd.col;
 
         return move.endPos.equals(new Position(expectedRow, expectedCol));
     }
