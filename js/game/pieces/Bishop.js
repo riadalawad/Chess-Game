@@ -14,11 +14,11 @@ export class Bishop extends Piece {
         const to = move.endPos;
 
         if (!from.equals(to)) {
-            if (board.isPositionValid(from) && board.isPositionValid(to)) {
+            if (from.isOnBoard() && to.isOnBoard()) {
                 const rowDiff = Math.abs(to.row - from.row);
                 const colDiff = Math.abs(to.col - from.col);
                 if (rowDiff === colDiff) {
-                    if (this.isPathClear(board, from, to)) {
+                    if (this.isPathClear(board, move)) {
                         return true;
                     }
                 }

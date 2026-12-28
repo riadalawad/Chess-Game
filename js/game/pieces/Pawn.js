@@ -3,6 +3,7 @@
 import Piece from "./Piece.js";
 import Position from "../Position.js";
 import * as CONSTANTS from "../constants.js";
+import * as HELPERS from "../helpers.js";
 
 export class Pawn extends Piece {
     constructor(isWhite) {
@@ -15,41 +16,35 @@ export class Pawn extends Piece {
         return this.isWhite ? -1 : 1;
     }
 
-    // Returns the row this pawn starts on (one row in front of its back row)
-    getStartingRow() {
-        return this.isWhite ? CONSTANTS.WHITE_START - 1 : CONSTANTS.BLACK_START + 1;
-    }
-
     canMove(board, move) {
         const direction = this.getMoveDirection();
         const from = move.startPos;
         const to = move.endPos;
 
-        // How many rows the pawn moves
-        const rowDifference = to.row - from.row;
-
-        // How many columns the pawn moves
-        const colDifference = to.col - from.col;
+        // How many rows and column the pawn moves
+        const rowDiff = move.calculateRowDiff();
+        const colDiff = move.calculateColDiff();
 
         // Pawn can only move straight forwards into an empty square
-        if (colDifference === 0 && rowDifference === direction) {
+        if (colDiff === 0 && rowDiff === direction) {
             return board.getPieceAtPosition(to) === null;
         }
 
         // Pawn can move two squares forward from its starting position
-        if (colDifference === 0 && rowDifference === direction * 2) {
+        if (colDiff === 0 && rowDiff === direction * 2) {
             // Pawn must be on its starting row and must not have moved
-            if (from.row !== this.getStartingRow() || this.hasMoved()) {
+            if (from.row !== HELPERS.getPawnRow(this.isWhite) || this.hasMoved()) {
                 return false;
             }
 
             // Both the square it passes over and the square it lands on must be empty
             const middle = new Position(from.row + direction, from.col);
+
             return board.getPieceAtPosition(middle) === null && board.getPieceAtPosition(to) === null;
         }
 
         // Pawn captures diagonally forwards
-        if (Math.abs(colDifference) === 1 && rowDifference === direction) {
+        if (Math.abs(colDiff) === 1 && rowDiff === direction) {
             const targetPiece = board.getPieceAtPosition(to);
 
             // Can only capture an enemy piece
@@ -63,13 +58,13 @@ export class Pawn extends Piece {
         const from = move.startPos;
         const to = move.endPos;
 
-        const rowDifference = to.row - from.row;
-        const colDifference = to.col - from.col;
+        const rowDiff = move.calculateRowDiff();
+        const colDiff = move.calculateColDiff();
 
         // Pawn attacks one square diagonally forwards, regardless of occupancy
         return (
-            rowDifference === this.getMoveDirection() &&
-            Math.abs(colDifference) === 1
+            rowDiff === this.getMoveDirection() &&
+            Math.abs(colDiff) === 1
         );
     }
 }

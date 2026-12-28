@@ -4,16 +4,20 @@ import Position from "../Position.js";
 import Move from "../Move.js";
 
 export default class Piece {
+    #isWhite;
+    #symbol;
+    #moved;
+
     // Constructor method to declare and intialise pieces
     constructor(isWhite, symbol) {
-        this.isWhite = isWhite;
-        this.symbol = symbol;
-        this.moved = false;
+        this.#isWhite = isWhite;
+        this.#symbol = symbol;
+        this.#moved = false;
     }
 
     // Returns the colour of a piece
     get isWhite() {
-        return this.isWhite;
+        return this.#isWhite;
     }
 
     // Method to check whether another peice belongs to the same colour
@@ -23,31 +27,40 @@ export default class Piece {
 
     // Returns the symbol (type) of piece
     get symbol() {
-        return this.symbol;
+        return this.#symbol;
     }
 
     // Returns whether a piece has moved yet
     hasMoved() {
-        return this.moved;
+        return this.#moved;
     }
 
     // Method to update a piece that has moved
     setMoved() {
-        this.moved = true;
+        this.#moved = true;
     }
 
 
     // Method to make copies of a piece to simulate moves without modifying the real game
     copy() {
-        const copiedPiece = new this.constructor(this.isWhite, this.symbol);
-        copiedPiece.moved = this.moved;
+        const copiedPiece = new this.constructor(this.isWhite);
+
+        if (this.hasMoved()) {
+            copiedPiece.setMoved();
+        }
 
         return copiedPiece;
     }
 
     // Given start and end positions, check if the piece can legally move to the destination square from the source squares
-    // This method is overriden by Pawn
+    // (This method is overriden by Pawn)
     canMove(board, move) {
+        // Confirm the end position is on the board
+        if (!move.endPos.isOnBoard()) {
+            return false;
+        }
+
+        // Confirm the piece can attack that square
         if (!this.attacks(board, move)) {
             return false;
         }
@@ -99,7 +112,4 @@ export default class Piece {
 
         return true;
     }
-
-    // TODO: Update copy() so it creates the correct subclass
-    // (Pawn, Rook, Knight, etc.) rather than a generic Piece
 }

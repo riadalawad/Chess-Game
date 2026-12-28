@@ -1,22 +1,22 @@
+// A class that handles special moves, such as castling and en passant.
 
 import * as CONSTANTS from "./constants.js";
+import * as HELPERS from "./helpers.js";
 import Position from "./Position.js";
 
-// A class that handles special moves, such as castling and en passant.
 export default class SpecialMoves {
     static canCastle(board, move) {
         const king = board.getPieceAtPosition(move.startPos);
 
         // The moving piece must be a king
-        if (king === null || king.symbol !== "K") {
+        if (!HELPERS.isPieceType(king, "K")) {
             return false;
         }
 
         // King must be on its original starting square
-        const startingRow = king.isWhite ? CONSTANTS.WHITE_START : CONSTANTS.BLACK_START;
+        const kingStartPos = new Position(HELPERS.getStartingRow(king.isWhite), CONSTANTS.KING_START_COL);
 
-        if (move.startPos.row !== startingRow ||
-            move.startPos.col !== CONSTANTS.KING_START_COL) {
+        if (!move.startPos.equals(kingStartPos)) {
             return false;
         }
 
@@ -40,7 +40,7 @@ export default class SpecialMoves {
         const rookPos = new Position(move.startPos.row, rookCol);
         const rook = board.getPieceAtPosition(rookPos);
 
-        if (rook === null || rook.symbol !== "R") {
+        if (!HELPERS.isPieceType(rook, "R")) {
             return false;
         }
 
@@ -98,17 +98,17 @@ export default class SpecialMoves {
         const pawn = board.getPieceAtPosition(move.startPos);
 
         // The moving piece must be a pawn
-        if (pawn === null || pawn.symbol !== "P") {
+        if (!HELPERS.isPieceType(pawn, "P")) {
             return false;
         }
 
         // En passant must move diagonally forward by one square
         const direction = pawn.getMoveDirection();
 
-        const rowDifference = move.endPos.row - move.startPos.row;
-        const colDifference = move.endPos.col - move.startPos.col;
+        const rowDiff = move.calculateRowDiff();
+        const colDiff = move.calculateColDiff();
 
-        if (rowDifference !== direction || Math.abs(colDifference) !== 1) {
+        if (rowDiff !== direction || Math.abs(colDiff) !== 1) {
             return false;
         }
 
@@ -128,7 +128,7 @@ export default class SpecialMoves {
         const capturedPawn = board.getPieceAtPosition(lastEnd);
 
         // The piece that moved two squares must still be an enemy pawn
-        if (capturedPawn === null || capturedPawn.symbol !== "P" || pawn.isSameColour(capturedPawn)) {
+        if (!HELPERS.isPieceType(capturedPawn, "P") || pawn.isSameColour(capturedPawn)) {
             return false;
         }
 

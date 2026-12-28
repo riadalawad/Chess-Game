@@ -1,12 +1,5 @@
 // A sub-class representing a rook piece.
 
-// can move horizontally or vertically; canMove() -> in piece class (overridable)
-//      check if rows are equal or cols are equal
-//      from and to positions must be different
-
-// check if there are any obstructions; isPathClear() -> in piece class (overridable)
-
-// check if out of bounds; board isPositionValid() -> in board class (overridable)
 import Piece from "./Piece.js";
 import Position from "../Position.js";
 
