@@ -5,12 +5,12 @@ import * as CONSTANTS from "./constants.js";
 class Promotion {
     // Checks whether a pawn has reached the final row
     static isPromotionMove(piece, pos) {
-        if (piece.getSymbol() !== "P") {
+        if (piece.symbol !== "P") {
             return false;
         }
 
-        // The promotion is the the opposite color's starting row
-        const promotionRow = piece.isWhite() ? CONSTANTS.BLACK_START : CONSTANTS.WHITE_START;
+        // The promotion is the the opposite colour's starting row
+        const promotionRow = piece.isWhite ? CONSTANTS.BLACK_START : CONSTANTS.WHITE_START;
 
         return (pos.row === promotionRow);
     }

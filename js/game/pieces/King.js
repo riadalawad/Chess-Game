@@ -35,7 +35,7 @@ export default class King extends Piece
         super(isWhite, "K");
     }
 
-    attacks(board, src, dest)
+    attacks(board, move)
     {
         // King can attack one square in any direction
         const rowDifference = Math.abs(dest.row - src.row);
@@ -51,7 +51,7 @@ export default class King extends Piece
         {
             for (let col = 0; col < BOARD_SIZE; col++)
             {
-                const piece = board.getPieceAt(row, col);
+                const piece = board.getPieceAtPosition(row, col);
                 if (piece !== null && !this.isSameColour(piece))
                 {
                     if (piece.attacks(board, { row, col }, src))
@@ -73,7 +73,7 @@ export default class King extends Piece
         // King can move one square in any direction
         if (rowDifference && colDifference)
         {
-            const targetPiece = board.getPieceAt(to.row, to.col);
+            const targetPiece = board.getPieceAtPosition(to);
             return targetPiece === null || !this.isSameColour(targetPiece);
         }
 
@@ -83,7 +83,7 @@ export default class King extends Piece
     inCheckAfterMove(board, from, to)
     {
         // Temporarily move the king to the new position
-        const originalPiece = board.getPieceAt(to.row, to.col);
+        const originalPiece = board.getPieceAtPosition(to);
         board.setPieceAtPosition(to, this);
         board.setPieceAtPosition(from, null);
         const isInCheck = this.inCheck(board, to);

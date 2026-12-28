@@ -12,12 +12,12 @@ export class Pawn extends Piece {
     // Returns the row direction this pawn moves in:
     // -1 for white (towards smaller row numbers), vice versa for black
     getMoveDirection() {
-        return this.isWhite() ? -1 : 1;
+        return this.isWhite ? -1 : 1;
     }
 
     // Returns the row this pawn starts on (one row in front of its back row)
     getStartingRow() {
-        return this.isWhite() ? CONSTANTS.WHITE_START - 1 : CONSTANTS.BLACK_START + 1;
+        return this.isWhite ? CONSTANTS.WHITE_START - 1 : CONSTANTS.BLACK_START + 1;
     }
 
     canMove(board, move) {
@@ -60,8 +60,8 @@ export class Pawn extends Piece {
     }
 
     attacks(board, move) {
-        const from = move.startPos();
-        const to = move.endPos();
+        const from = move.startPos;
+        const to = move.endPos;
 
         const rowDifference = to.row - from.row;
         const colDifference = to.col - from.col;

@@ -8,12 +8,12 @@ export default class SpecialMoves {
         const king = board.getPieceAtPosition(move.startPos);
 
         // The moving piece must be a king
-        if (king === null || king.getSymbol() !== "K") {
+        if (king === null || king.symbol !== "K") {
             return false;
         }
 
         // King must be on its original starting square
-        const startingRow = king.isWhite() ? CONSTANTS.WHITE_START : CONSTANTS.BLACK_START;
+        const startingRow = king.isWhite ? CONSTANTS.WHITE_START : CONSTANTS.BLACK_START;
 
         if (move.startPos.row !== startingRow ||
             move.startPos.col !== CONSTANTS.KING_START_COL) {
@@ -40,7 +40,7 @@ export default class SpecialMoves {
         const rookPos = new Position(move.startPos.row, rookCol);
         const rook = board.getPieceAtPosition(rookPos);
 
-        if (rook === null || rook.getSymbol() !== "R") {
+        if (rook === null || rook.symbol !== "R") {
             return false;
         }
 
@@ -98,7 +98,7 @@ export default class SpecialMoves {
         const pawn = board.getPieceAtPosition(move.startPos);
 
         // The moving piece must be a pawn
-        if (pawn === null || pawn.getSymbol() !== "P") {
+        if (pawn === null || pawn.symbol !== "P") {
             return false;
         }
 
@@ -128,7 +128,7 @@ export default class SpecialMoves {
         const capturedPawn = board.getPieceAtPosition(lastEnd);
 
         // The piece that moved two squares must still be an enemy pawn
-        if (capturedPawn === null || capturedPawn.getSymbol() !== "P" || pawn.isSameColour(capturedPawn)) {
+        if (capturedPawn === null || capturedPawn.symbol !== "P" || pawn.isSameColour(capturedPawn)) {
             return false;
         }
 

@@ -14,7 +14,7 @@ export class Queen extends Piece {
             return false;
         }
 
-        const target = board.getPieceAtPosition(move.endPos());
+        const target = board.getPieceAtPosition(move.endPos);
         return !target || !this.isSameColour(target);
     }
 

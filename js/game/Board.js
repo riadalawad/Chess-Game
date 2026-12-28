@@ -4,6 +4,7 @@ import * as CONSTANTS from "./constants.js";
 import Position from "./Position.js";
 import Pieces from "./pieces/index.js";
 
+// Array of piece classes in the order they appear on the back row of the chess board
 const BACK_ROW_PIECES = [
     Pieces.Rook,
     Pieces.Knight,
@@ -29,25 +30,6 @@ export default class Board {
         return this.#squares;
     }
 
-    // Getter to return the piece at a certain position (or null if empty)
-    getPieceAtPosition(pos) {
-        return this.#squares[pos.row][pos.col];
-    }
-
-    // Setter to place a piece at a certain position
-    setPieceAtPosition(pos, piece) {
-        if (piece !== null) {
-            throw new Error("Invalid piece type");
-        }
-
-        this.#squares[pos.row][pos.col] = piece;
-    }
-
-    // Setter to remove a piece from a certain position
-    removePieceAtPosition(pos) {
-        this.#squares[pos.row][pos.col] = null;
-    }
-
     // Method to place all pieces in their starting positions on the board
     initialiseStartingPosition() {
         for (let isWhite of [false, true]) {
@@ -66,5 +48,24 @@ export default class Board {
         }
     }
 
+
+    // Getter to return the piece at a certain position (or null if empty)
+    getPieceAtPosition(pos) {
+        return this.#squares[pos.row][pos.col];
+    }
+
+    // Setter to place a piece at a certain position
+    setPieceAtPosition(pos, piece) {
+        if (piece == null) {
+            throw new Error("No piece provided to set at position");
+        }
+
+        this.#squares[pos.row][pos.col] = piece;
+    }
+
+    // Setter to remove a piece from a certain position
+    removePieceAtPosition(pos) {
+        this.#squares[pos.row][pos.col] = null;
+    }
 }
 

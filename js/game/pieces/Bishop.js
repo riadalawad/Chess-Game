@@ -8,10 +8,10 @@ export class Bishop extends Piece {
         super(isWhite, "B");
     }
 
-    // Given start and end positions, check if the rook can attack the destination square from the source square.
+    // Given start and end positions, check if the bishop can attack the destination square from the source square.
     attacks(board, move) {
-        const from = move.startPos();
-        const to = move.endPos();
+        const from = move.startPos;
+        const to = move.endPos;
 
         if (!from.equals(to)) {
             if (board.isPositionValid(from) && board.isPositionValid(to)) {
