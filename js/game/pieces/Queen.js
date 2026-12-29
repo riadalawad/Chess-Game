@@ -8,8 +8,8 @@ export class Queen extends Piece {
         super(isWhite, "Q");
     }
 
-    // Define the piece's allowed move pattern
-    followsMovePattern(move) {
+    // Define the piece's allowed attack pattern
+    followsAttackPattern(move) {
         return move.isStraight() || move.isDiagonal();
     }
 }

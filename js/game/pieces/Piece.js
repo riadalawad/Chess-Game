@@ -52,7 +52,6 @@ export default class Piece {
         return copiedPiece;
     }
 
-
     // Return true if the horizontal/vertical/diagonal path between the 'from' and 'to' positions is clear of pieces (excluding positions from and to themselves)
     // Otherwise, return false.
     isPathClear(board, move) {
@@ -91,8 +90,8 @@ export default class Piece {
     }
 
     // Checks if the move has the right shape for this piece (each subclass implements this)
-    followsMovePattern(move) {
-        throw new Error("followsMovePattern() must be implemented by each piece type");
+    followsAttackPattern(move) {
+        throw new Error("followsAttackPattern() must be implemented by each piece type");
     }
 
     // Checks if this piece threatens the end square of the move
@@ -101,20 +100,18 @@ export default class Piece {
             return false;
         }
 
-        return this.isPathClear(board, move) && this.followsMovePattern(move);
+        return this.followsAttackPattern(move) && this.isPathClear(board, move);
     }
 
-    // Given start and end positions, check if the piece can legally move to the destination square from the source squares
-    // (This method is overriden by Pawn)
-    canMove(board, move) {
+    // Checks if the piece can reach the end square by its own movement rules
+    // It is pseudo legal as it does NOT account for check or special moves
+    // (Overriden by Pawn, since its moves differ from its attacks)
+    isMovePseudoLegal(board, move) {
         if (!this.attacks(board, move)) {
             return false;
         }
 
         const target = board.getPieceAtPosition(move.endPos);
-        return !target || !this.isSameColour(target)
+        return !target || !this.isSameColour(target);
     }
-
-
-
 }

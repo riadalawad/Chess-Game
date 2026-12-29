@@ -7,12 +7,12 @@ export class Knight extends Piece {
         super(isWhite, "N");
     }
 
-    // Define the piece's allowed move pattern
-    followsMovePattern(move) {
+    // Define the piece's allowed attack pattern
+    followsAttackPattern(move) {
         const rowDiff = Math.abs(move.calculateRowDiff());
         const colDiff = Math.abs(move.calculateColDiff());
 
-        // Moves two squares in one direction and one square the other direction
+        // Attacks two squares in one direction and one square the other direction
 
         return (
             (rowDiff === 2 && colDiff === 1) ||

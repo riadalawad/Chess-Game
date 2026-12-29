@@ -8,8 +8,8 @@ export class Bishop extends Piece {
         super(isWhite, "B");
     }
 
-    // Define the piece's allowed move pattern
-    followsMovePattern(move) {
+    // Define the piece's allowed attack pattern
+    followsAttackPattern(move) {
         return move.isDiagonal();
     }
 }

@@ -1,7 +1,7 @@
 # A list of all the classes and their interfaces
 More detailed documentation can be found in the individual classes
 
-Special Cases:
+Key:
 ¹ = read only
 
 
@@ -26,15 +26,15 @@ move = new Move(startPos, endPos, promotion?)
 ## Piece
 piece = new Piece(isWhite, symbol)
 .isWhite¹
-.isSameColour()
+.isSameColour(otherPiece)
 .symbol¹
 .hasMoved()
 .setMoved()
 .copy()
 .isPathClear(board, move)
-.followsMovePattern(move)
+.followsAttackPattern(move)
 .attacks(board, move)
-.canMove(board, move)
+.isMovePseudoLegal(board, move)
 
 
 ## Board
