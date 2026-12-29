@@ -39,7 +39,7 @@ export default class Pawn extends Piece {
             return false;
         }
 
-        // Only moving one square forward is always allowed
+        // One square forward is always allowed
         if (rowDiff === direction) {
             return true;
         }
@@ -58,12 +58,13 @@ export default class Pawn extends Piece {
     }
 
     // Checks if the piece can reach the end square by its own movement rules
+    // (Overriden from Piece class)
     isMovePseudoLegal(board, move) {
-        if (!this.attacks(board, move)) {
+        if (!move.endPos.isOnBoard()) {
             return false;
         }
 
-        // Attacks are only legal if there is an enemy piece ti caotyre
+        // Attacks are only legal if there is an enemy piece to capture
         if (this.attacks(board, move)) {
             const target = board.getPieceAtPosition(move.endPos);
             return target !== null && !this.isSameColour(target);
