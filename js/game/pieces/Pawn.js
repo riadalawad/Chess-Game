@@ -3,7 +3,7 @@
 import Piece from "./Piece.js";
 import * as HELPERS from "../helpers.js";
 
-export class Pawn extends Piece {
+export default class Pawn extends Piece {
     constructor(isWhite) {
         super(isWhite, "P");
     }

@@ -2,7 +2,7 @@
 
 import Piece from "./Piece.js";
 
-export class Bishop extends Piece {
+export default class Bishop extends Piece {
     // Constructor method to declare and intialise pieces
     constructor(isWhite) {
         super(isWhite, "B");

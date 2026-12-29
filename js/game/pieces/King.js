@@ -2,7 +2,7 @@
 
 import Piece from "./Piece.js";
 
-export class King extends Piece {
+export default class King extends Piece {
     constructor(isWhite) {
         super(isWhite, "K");
     }
