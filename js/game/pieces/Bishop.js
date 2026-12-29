@@ -1,30 +1,15 @@
-// A sub-class representing a bishop piece.
+// A sub-class representing a Bishop piece.
 
 import Piece from "./Piece.js";
-import Position from "../Position.js";
 
 export class Bishop extends Piece {
+    // Constructor method to declare and intialise pieces
     constructor(isWhite) {
         super(isWhite, "B");
     }
 
-    // Given start and end positions, check if the bishop can attack the destination square from the source square.
-    attacks(board, move) {
-        const from = move.startPos;
-        const to = move.endPos;
-
-        if (!from.equals(to)) {
-            if (from.isOnBoard() && to.isOnBoard()) {
-                const rowDiff = Math.abs(to.row - from.row);
-                const colDiff = Math.abs(to.col - from.col);
-                if (rowDiff === colDiff) {
-                    if (this.isPathClear(board, move)) {
-                        return true;
-                    }
-                }
-            }
-        }
-
-        return false;
+    // Define the piece's allowed move pattern
+    followsMovePattern(move) {
+        return move.isDiagonal();
     }
 }

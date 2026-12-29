@@ -52,34 +52,11 @@ export default class Piece {
         return copiedPiece;
     }
 
-    // Given start and end positions, check if the piece can legally move to the destination square from the source squares
-    // (This method is overriden by Pawn)
-    canMove(board, move) {
-        // Confirm the end position is on the board
-        if (!move.endPos.isOnBoard()) {
-            return false;
-        }
-
-        // Confirm the piece can attack that square
-        if (!this.attacks(board, move)) {
-            return false;
-        }
-
-        const target = board.getPieceAtPosition(move.endPos);
-        return !target || !this.isSameColour(target);
-    }
-
-    attacks(board, move) {
-        throw new Error("attacks() must be implemented by each piece type");
-    }
 
     // Return true if the horizontal/vertical/diagonal path between the 'from' and 'to' positions is clear of pieces (excluding positions from and to themselves)
     // Otherwise, return false.
     isPathClear(board, move) {
-        const from = move.startPos;
-        const to = move.endPos;
-
-        // Get the signed differences between the two positions
+        // Get the signed and differences between the two positions
         const signedRowDiff = move.calculateRowDiff();
         const signedColDiff = move.calculateColDiff();
 
@@ -98,8 +75,8 @@ export default class Piece {
         let offset = 1;
 
         while (offset < maxDist) {
-            const row = from.row + (offset * rowDir);
-            const col = from.col + (offset * colDir);
+            const row = move.startPos.row + (offset * rowDir);
+            const col = move.startPos.col + (offset * colDir);
 
             // Check if there is a piece at the position
             const pos = new Position(row, col);
@@ -112,4 +89,32 @@ export default class Piece {
 
         return true;
     }
+
+    // Checks if the move has the right shape for this piece (each subclass implements this)
+    followsMovePattern(move) {
+        throw new Error("followsMovePattern() must be implemented by each piece type");
+    }
+
+    // Checks if this piece threatens the end square of the move
+    attacks(board, move) {
+        if (!move.startPos.isOnBoard() || !move.endPos.isOnBoard() || move.startPos.equals(move.endPos)) {
+            return false;
+        }
+
+        return this.isPathClear(board, move) && this.followsMovePattern(move);
+    }
+
+    // Given start and end positions, check if the piece can legally move to the destination square from the source squares
+    // (This method is overriden by Pawn)
+    canMove(board, move) {
+        if (!this.attacks(board, move)) {
+            return false;
+        }
+
+        const target = board.getPieceAtPosition(move.endPos);
+        return !target || !this.isSameColour(target)
+    }
+
+
+
 }

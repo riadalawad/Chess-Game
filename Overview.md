@@ -31,9 +31,10 @@ piece = new Piece(isWhite, symbol)
 .hasMoved()
 .setMoved()
 .copy()
-.canMove(board, move)
-.attacks(board, move)
 .isPathClear(board, move)
+.followsMovePattern(move)
+.attacks(board, move)
+.canMove(board, move)
 
 
 ## Board
